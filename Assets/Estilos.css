@@ -1,0 +1,321 @@
+/* RESET GLOBAL Y BASE */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    height: 100vh;
+    overflow: hidden; 
+    background-color: #020617; /* fondo general oscuro */
+    width: 100vw; 
+}
+
+.grid-container {
+    display: grid;
+    height: 100vh;
+    grid-template-areas: 
+        "aside"
+        "header"
+        "main"
+        "footer"; 
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto; 
+}
+
+main {
+    grid-area: main;
+    overflow-y: auto; 
+    overflow-x: hidden; 
+}
+
+/* HEADER y ASIDEBAR cell*/
+.header {
+    grid-area: header; 
+}
+
+.encabezado {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 150px;
+    flex-direction: column;
+    overflow: hidden; 
+}
+.encabezado img {
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+    position: absolute; 
+    opacity: 0.5; 
+}
+
+.titulo-port{
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #e5f0ff; /* texto principal claro */
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 2.5rem;
+}
+.parrafo-header{
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #cbd5f5; /* subtítulo suave */
+    font-size: 1.2rem;
+}
+
+.asidebar {
+    grid-area: aside; 
+    background-color: #0f172a; /* azul oscuro */
+    padding: 0;
+    display: block; 
+    color: #e5e7eb;
+}
+
+.asidebar-movil {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    color: #e5e7eb;
+    background-color: #111827; /* barra superior aside móvil */
+    padding: 10px 15px;
+    font-size: 18px;
+}
+.asidebar-movil .icon-logo,
+.asidebar-movil .icon-menu{
+    font-size: 18px !important;
+}
+
+.aside-logo-escritorio,
+.menu-ul {
+    display: none;
+}
+.menu-ul li{
+    margin-bottom: 15px;
+    font-size: 20px;
+    color: #e5e7eb;
+    padding: 20px;
+    font-weight: bold;
+}
+
+/* CARRUSEL cell */
+.carrusel-of {
+    padding: 10px 0; 
+    overflow: hidden;
+}
+
+.lista-imagenes {
+    display: flex;
+    white-space: nowrap;
+    width: 1600px; 
+    animation: scroll-automatico-movil 15s linear infinite;
+}
+
+.lista-imagenes img {
+    width: 45vw; 
+    height: 120px;
+    object-fit: cover;
+    flex-shrink: 0;
+    margin-right: 5px; 
+}
+
+@keyframes scroll-automatico-movil {
+    0% { transform: translate(0); }
+    100% { transform: translateX(-800px); }
+}
+
+.nosotros {
+    grid-column: 1 /-1;
+    background-color: #111827; /* bloque info */
+    padding: 20px 10px; 
+    margin-bottom: 20px;
+    text-align: center;
+    color: #e5e7eb;
+}
+
+/* SECCIÓN PRODUCTOS  cell */
+.grilla-productos {
+    background-color: #020617; /* fondo grilla */
+    display: grid;
+    grid-template-columns: 1fr; 
+    padding: 10px;
+    gap: 15px;
+    overflow: hidden;
+}
+
+.card-productos {
+    background-color: #1f2937; /* tarjetas */
+    min-height: 100px;
+    border: 1px solid #111827;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.5); 
+    color: #e5e7eb;
+}
+
+.imagen-container{
+    height: 200px; 
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.imagen-container img{
+    height: 250px;
+    width: 300px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+/* botón */
+.btn-comprar{
+    display: block;
+    text-decoration: none;
+    background-color: #2563eb; /* azul acento */
+    color: #f9fafb;
+    padding: 12px 15px;
+    margin: 15px;
+    font-size: 1.1rem;
+    font-weight:bold;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.paginacion-container{
+    text-align: center;
+    padding: 20px 0;
+    width: 100%;
+    grid-column: 1/ -1 ; 
+}
+.paginacion-container ul{
+    list-style: none;
+    padding: 0;
+    display: inline-flex;
+    overflow: hidden;
+}
+.paginacion-container a{
+    display: block;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-left: 1px solid #374151;
+    font-size: 16px;
+    color: #e5e7eb;
+    background-color: #111827;
+}
+.paginacion-container .numero-pagina.activo{
+    background-color: #2563eb;
+}
+
+
+/* FOOTER */
+.footer-pie{ 
+    grid-area: footer;
+    text-align: center;
+    background-color: #020617;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.footer-pie .iconos i{
+    font-size: 25px;
+    margin: 0 4px;
+    color: #38bdf8; /* iconos celestes */
+}
+.footer-pie h2{
+    font-size: 1.2rem;
+    color: #e5e7eb;
+}
+.footer-pie p{
+    color: #9ca3af;
+}
+
+/*  ESCRITORIO (> 576px) */
+
+@media (min-width: 577px) { 
+    
+    .grid-container {
+        grid-template-areas: 
+            "aside header"
+            "aside main"
+            "footer footer"; 
+        grid-template-columns: 200px minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto; 
+    }
+
+    /* ASIDEBAR DE ESCRITORIO */
+    .asidebar {
+        background-color: #0f172a;
+        display: flex;
+        flex-direction: column;
+        z-index: 10;
+    }
+    .asidebar-movil {
+        display: none; 
+    }
+    .aside-logo-escritorio {
+        display: block; 
+        width: 120px;
+        height: auto;
+        margin: 30px 0 20px 10px;
+    }
+    .menu-ul {
+        display: block; 
+        list-style: none;
+        text-align: start;
+        padding: 0 20px;
+        margin-top: 120px;
+    }
+
+    .menu-ul li a{
+        text-decoration: none;
+        color: #e5e7eb;
+    }
+
+    /* CARRUSEL DE ESCRITORIO */
+    .carrusel-of {
+        grid-column: auto; 
+        padding: 10px;
+    }
+    .lista-imagenes{
+        width: 3260px; 
+        animation: scroll-automatico 20s linear infinite;
+    }
+    .lista-imagenes img{
+        width: 400px; 
+        height: 180px;
+        margin-right: 10px;
+    }
+    @keyframes scroll-automatico{
+        0% { transform: translate(0); }
+        100% { transform: translateX(-1620px); }
+    }
+
+    /* GRILLA DE PRODUCTOS EN ESCRITORIO */
+    .grilla-productos {
+        grid-template-columns: 1fr 1fr 1fr; 
+        padding: 20px;
+    }
+    .card-productos:hover{
+        box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        transform: translateY(-5px);
+    }
+    
+  
+    /*footer*/
+    .footer-pie {
+        padding: 10px 0;
+    }
+}
